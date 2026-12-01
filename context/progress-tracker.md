@@ -2,9 +2,9 @@
 
 ## Current Status
 
-**Phase:** Ship + Release — headless export CLI done, v0.2.0 release triggered
-**Last completed:** `credvault export` (one entry, one field, stdout) + v0.2.0 version bump
-**Next:** Verify the v0.2.0 CI draft release, publish it, and rebuild the local Arch package
+**Phase:** Ship + Release — v0.2.0 published
+**Last completed:** `credvault export` + v0.2.0 release (5 assets) + local Arch package build
+**Next:** Install the local package with sudo, then AUR submission
 
 ---
 
@@ -45,8 +45,8 @@
 - [x] Linux: .deb, .AppImage, .rpm / Windows: .msi, NSIS .exe
 - [x] Private repo logmoon/credvault with draft release v0.1.0 (5 artifacts)
 - [x] Arch PKGBUILD — native source build (`packaging/arch/`), validated via `makepkg -si`
-- [ ] Publish draft release v0.1.1
-- [ ] AUR submission (repo must be public first)
+- [x] Publish release v0.2.0 (5 artifacts)
+- [ ] AUR submission (repo is public; packaging is ready)
 - [ ] Support section in Settings (blocked on support URL)
 
 ### Headless Export (2026-12-01)
@@ -56,7 +56,7 @@
 - [x] Decrypts in memory, writes exactly one field to stdout, zeroizes decrypted material
 - [x] No Loki-, keyring-, or consumer-specific code; works through a normal shell pipe
 - [x] README + architecture docs updated
-- [x] Version bumped 0.1.1 → 0.2.0; tag `v0.2.0`
+- [x] Version bumped 0.1.1 → 0.2.0; tag `v0.2.0`; release published
 
 ### Post-Testing Fixes (2026-09-13)
 

@@ -36,16 +36,16 @@ Last updated: 2026-12-01
 ## Current state
 
 - Repo `github.com/logmoon/credvault` is **public**, default branch `master`.
-- Tag `v0.2.0` pushed; CI builds the draft release and updates the Arch PKGBUILD
-  on `master`.
-- Local installed package is still `0.1.1-1`; rebuild from the synced PKGBUILD
-  after CI and install the resulting package.
+- Tag `v0.2.0` published; release has `.deb`, `.AppImage`, `.rpm`, `.msi`, and
+  NSIS `.exe` assets. CI synced `packaging/arch/PKGBUILD` to 0.2.0-1.
+- Local Arch package built at
+  `packaging/arch/credvault-0.2.0-1-x86_64.pkg.tar.zst`; installed package is
+  still `0.1.1-1` until the sudo install step runs.
 - `tasks/20260911-002114/task.md` is a pre-existing user modification; leave it
   out of release commits.
 
 ## Next session starts with
 
-1. Verify CI on `v0.2.0`: check, release assets, and PKGBUILD sync.
-2. Publish the draft release when the user approves.
-3. Rebuild and install the local Arch package; verify `credvault --version` and
-   `credvault export --help`.
+1. Install the built Arch package with `sudo pacman -U`; verify
+   `credvault --version` and `credvault export --help`.
+2. AUR submission is unblocked now that the repo is public.
