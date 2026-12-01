@@ -50,7 +50,9 @@ credvault/
 │
 ├── src-tauri/                    # Rust backend
 │   ├── src/
-│   │   ├── main.rs               # Tauri app setup; registers all commands
+│   │   ├── main.rs               # Tauri app setup + headless CLI dispatch
+│   │   ├── lib.rs                # Tauri builder and module registration
+│   │   ├── bridge.rs             # `credvault export`: one entry, one field, stdout
 │   │   ├── commands.rs           # #[tauri::command] handlers (thin; delegate to crypto/vault)
 │   │   ├── crypto.rs             # Argon2id KDF, AES-256-GCM encrypt/decrypt, zeroize
 │   │   ├── vault.rs              # Vault file read/write, header parsing, atomic save
@@ -78,6 +80,7 @@ credvault/
 | `crypto.rs` | All cryptographic operations: KDF, encrypt, decrypt, zeroize | Be called from anywhere except `commands.rs`; return key material to JS |
 | `vault.rs` | Vault file layout, atomic read/write, header parsing, conflict detection | Know anything about cryptography algorithms; call Argon2 or AES directly |
 | `generator.rs` | Password string generation | Have access to vault data or key material |
+| `bridge.rs` | The headless `export` command: args, vault path, TTY guard, one entry to stdout | Add a second secret path; write temp files; print anything except the requested field |
 
 ## Data Flow
 
@@ -115,6 +118,22 @@ User edits/adds/deletes an entry
         → return Ok
     → VaultContext: set isDirty = false
 ```
+
+### Headless Export
+```
+credvault export --entry TITLE --field password
+  → main.rs dispatches to bridge.rs before Tauri starts
+    → parse args; refuse a terminal unless --yes
+    → resolve --vault, config.json vaultPath, or the default path
+    → prompt for the master password with rpassword
+    → vault.rs: read header + payload
+    → crypto.rs: derive key, decrypt, zeroize the key
+    → select exactly one entry by title or id
+    → write one field (or --json) to stdout
+    → zeroize the decrypted body
+```
+The export command never writes a secret to argv, environment variables, a
+temporary file, or a log. A piped consumer receives only the selected field.
 
 ### Lock Vault
 ```

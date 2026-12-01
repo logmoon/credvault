@@ -70,6 +70,26 @@ The build output lands in `src-tauri/target/release/bundle/`.
 4. The app locks itself after the configured inactivity timeout, and wipes the clipboard after the configured copy timeout.
 5. For sync, set the vault path to a folder managed by Dropbox, iCloud, or Google Drive in **Settings**. The sync provider moves an encrypted blob it cannot read.
 
+## CLI export
+
+`credvault export` reads one entry and writes one field to stdout. It prompts for the master password, decrypts only in memory, and never writes a temporary file:
+
+```sh
+credvault export --entry "Work Gmail" --field password
+```
+
+Use it in a pipe rather than printing to a terminal:
+
+```sh
+credvault export --entry "Work Gmail" --field password | wl-copy
+```
+
+- `--field password|username|title|url` selects one field.
+- `--json` prints the whole entry instead.
+- `--entry-id UUID` disambiguates duplicate titles.
+- `--vault PATH` overrides the configured vault.
+- The command refuses to write a secret to a terminal unless `--yes` is passed.
+
 ## Security Model
 
 - The master password is never stored. A 32-byte AES key is derived with Argon2id, used once, and zeroed from memory immediately after each operation.

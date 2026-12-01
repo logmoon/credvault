@@ -2,9 +2,9 @@
 
 ## Current Status
 
-**Phase:** Ship + Release — post-testing fixes done, v0.1.1 release build triggered
-**Last completed:** Three post-testing fixes (window controls pinned, sidebar widened, search autofocus) — user-confirmed
-**Next:** CI builds draft release v0.1.1 (5 artifacts) — then publish / AUR submission (blocked on repo going public)
+**Phase:** Ship + Release — headless export CLI done, v0.2.0 release triggered
+**Last completed:** `credvault export` (one entry, one field, stdout) + v0.2.0 version bump
+**Next:** Verify the v0.2.0 CI draft release, publish it, and rebuild the local Arch package
 
 ---
 
@@ -48,6 +48,15 @@
 - [ ] Publish draft release v0.1.1
 - [ ] AUR submission (repo must be public first)
 - [ ] Support section in Settings (blocked on support URL)
+
+### Headless Export (2026-12-01)
+
+- [x] `credvault export --entry TITLE [--field password|username|title|url]`
+- [x] `--entry-id`, `--json`, `--vault`, and TTY guard (`--yes` required for terminal output)
+- [x] Decrypts in memory, writes exactly one field to stdout, zeroizes decrypted material
+- [x] No Loki-, keyring-, or consumer-specific code; works through a normal shell pipe
+- [x] README + architecture docs updated
+- [x] Version bumped 0.1.1 → 0.2.0; tag `v0.2.0`
 
 ### Post-Testing Fixes (2026-09-13)
 
